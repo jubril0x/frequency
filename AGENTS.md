@@ -1,0 +1,8 @@
+- Keep radio API requests, the shared audio provider, and atlas UI in focused feature modules; the persistent root provider keeps audio playing across navigation.
+- Load the Leaflet map dynamically behind ClientOnly because Leaflet needs browser globals during module evaluation.
+- Keep single-world bounds, non-wrapping tiles and size-aware minimum zoom in the browser-safe map options module; the world must be larger than the panel to allow bounded dragging and test constraints without Leaflet's browser runtime.
+- The Python engine in `engine/` owns Radio Browser access, station placement, and country totals. The React UI calls that engine and keeps the map, player, and account screens.
+- Use the public Radio Browser API for anonymous discovery; never simulate account persistence when the separately hosted account service is unavailable.
+- Fetch complete paginated country and mapped-world results, and use incremental browse pages; coordinates constrain markers only, not station lists, so incomplete location data never hides country entries.
+- The worldwide map shows one count bubble per country from the directory's country totals (never a coordinates-only subset); station markers load only after a country is chosen, so counts match before and after selection.
+- The sidebar search serves both station names and places: a typed word that names a real country or city opens that place and offers the name matches as a link, otherwise matching station names are listed; directory fuzzy matches never replace a place the user could have meant.
